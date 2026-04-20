@@ -1,0 +1,183 @@
+{
+  "22": {
+    "inputs": {
+      "ckpt_name": "film_net_fp32.pt",
+      "clear_cache_after_n_frames": 10,
+      "multiplier": 1000,
+      "frames": [
+        "119",
+        0
+      ]
+    },
+    "class_type": "FILM VFI",
+    "_meta": {
+      "title": "FILM VFI"
+    }
+  },
+  "23": {
+    "inputs": {
+      "image": "S118_002_00000001.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "25": {
+    "inputs": {
+      "image": "S118_002_00000012.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "27": {
+    "inputs": {
+      "frame_rate": 30,
+      "loop_count": 0,
+      "filename_prefix": [
+        "123",
+        0
+      ],
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 19,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "118",
+        0
+      ]
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Video Combine 🎥🅥🅗🅢"
+    }
+  },
+  "118": {
+    "inputs": {
+      "image1": [
+        "124",
+        0
+      ],
+      "image2": [
+        "122",
+        0
+      ]
+    },
+    "class_type": "ImageBatch",
+    "_meta": {
+      "title": "Batch Images"
+    }
+  },
+  "119": {
+    "inputs": {
+      "image1": [
+        "23",
+        0
+      ],
+      "image2": [
+        "25",
+        0
+      ]
+    },
+    "class_type": "ImageBatch",
+    "_meta": {
+      "title": "Batch Images"
+    }
+  },
+  "120": {
+    "inputs": {
+      "image": "images.png",
+      "upload": "image"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "122": {
+    "inputs": {
+      "batch_size": 10,
+      "images": [
+        "120",
+        0
+      ]
+    },
+    "class_type": "RebatchImages",
+    "_meta": {
+      "title": "Rebatch Images"
+    }
+  },
+  "123": {
+    "inputs": {
+      "easing_function": [
+        "124",
+        1
+      ],
+      "multiplier": [
+        "124",
+        2
+      ]
+    },
+    "class_type": "EasingFilename",
+    "_meta": {
+      "title": "Easing Filename"
+    }
+  },
+  "124": {
+    "inputs": {
+      "method": [
+        "125",
+        0
+      ],
+      "n_points": [
+        "125",
+        1
+      ],
+      "easing_function": [
+        "125",
+        2
+      ],
+      "segment_mode": [
+        "125",
+        3
+      ],
+      "split_point": [
+        "125",
+        4
+      ],
+      "compressed_segment": [
+        "125",
+        5
+      ],
+      "compression_ratio": [
+        "125",
+        6
+      ],
+      "inputs": [
+        "22",
+        0
+      ]
+    },
+    "class_type": "LinearResample",
+    "_meta": {
+      "title": "LinearResample"
+    }
+  },
+  "125": {
+    "inputs": {
+      "params_json": "[\n  {\n    \"method\": \"linear\",\n    \"n_points\": 120,\n    \"easing_function\": \"Linear\",\n    \"segment_mode\": \"uniform\",\n    \"split_point\": 0.5,\n    \"compressed_segment\": \"second\",\n    \"compression_ratio\": 1.0\n  },\n  {\n    \"method\": \"linear\",\n    \"n_points\": 120,\n    \"easing_function\": \"Linear\",\n    \"segment_mode\": \"two_phase_cut\",\n    \"split_point\": 0.5,\n    \"compressed_segment\": \"second\",\n    \"compression_ratio\": 0.75\n  }\n]",
+      "index": 0
+    },
+    "class_type": "LinearResampleParamIterator",
+    "_meta": {
+      "title": "LinearResample Param Iterator"
+    }
+  }
+}
