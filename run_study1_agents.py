@@ -7,14 +7,59 @@ import requests
 
 COMFY_URL = "http://127.0.0.1:8188"
 
-# איפה לשמור אצלך במק
+# Where to save the videos on your Mac
 LOCAL_BASE_DIR = Path.home() / "Downloads" / "study 1 agents"
 
-# קובץ ה-workflow API
+# API workflow file
 WORKFLOW_API_PATH = "Neta study 1 api.json"
 
-# דמויות
+# Characters
 CHARACTERS = [
+    {
+        "name": "S097",
+        "start_image": "S097_006_00000001.png",
+        "end_image": "S097_006_00000005.png",
+    },
+    {
+        "name": "S105",
+        "start_image": "S105_004_00000001.png",
+        "end_image": "S105_004_00000026.png",
+    },
+    {
+        "name": "S114",
+        "start_image": "S114_002_00000001.png",
+        "end_image": "S114_002_00000016.png",
+    },
+    {
+        "name": "S115",
+        "start_image": "S115_005_00000001.png",
+        "end_image": "S115_005_00000015.png",
+    },
+    {
+        "name": "S118",
+        "start_image": "S118_002_00000001.png",
+        "end_image": "S118_002_00000012.png",
+    },
+    {
+        "name": "S124",
+        "start_image": "S124_007_00000001.png",
+        "end_image": "S124_007_00000010.png",
+    },
+    {
+        "name": "S125",
+        "start_image": "S125_005_00000001.png",
+        "end_image": "S125_005_00000007.png",
+    },
+    {
+        "name": "S129",
+        "start_image": "S129_012_00000001.png",
+        "end_image": "S129_012_00000011.png",
+    },
+    {
+        "name": "S132",
+        "start_image": "S132_007_00000001.png",
+        "end_image": "S132_007_00000019.png",
+    },
     {
         "name": "S133",
         "start_image": "S133_010_00000001.png",
@@ -32,7 +77,7 @@ CHARACTERS = [
     },
 ]
 
-# 12 הסרטונים לכל דמות
+# 12 videos for each character
 JOBS = [
     # 1s
     {
@@ -236,7 +281,7 @@ def wait_for_completion(prompt_id: str, poll_seconds: float = 1.5, timeout_secon
         if prompt_id in history:
             prompt_result = history[prompt_id]
 
-            # אם יש שגיאה בריצה
+            # Check if ComfyUI returned an error
             if "status" in prompt_result:
                 status = prompt_result["status"]
                 if isinstance(status, dict) and status.get("status_str") == "error":
@@ -335,7 +380,7 @@ def main():
 
             file_info = extract_video_file_info(result)
 
-            # נשמור אצלך במחשב בשם פשוט
+            # Save the file locally with the smart file name
             extension = Path(file_info["filename"]).suffix or ".mp4"
             smart_name = build_smart_name(job["params"])
             local_save_path = character_dir / f"{smart_name}{extension}"
